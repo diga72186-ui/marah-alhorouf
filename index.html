@@ -322,3 +322,20 @@ tb.onclick=function(){
 };
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var A="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/audio/";
+var au=document.createElement("audio");au.id="ltrAudio";document.body.appendChild(au);
+var o=window.openLetter;
+window.openLetter=function(i){
+ var s=window.speak;
+ window.speak=function(){};
+ try{o(i)}finally{window.speak=s}
+ var n=((i%28)+28)%28+1;
+ au.pause();au.src=A+n+".mp3";au.currentTime=0;
+ var p=au.play();if(p&&p.catch)p.catch(function(){});
+};
+var rep=document.getElementById("repeat");
+if(rep)rep.onclick=function(){au.pause();au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})};
+});
+</script>
