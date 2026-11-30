@@ -266,3 +266,59 @@ box.appendChild(b);
 };
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var B="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/";
+var nav=document.querySelector("nav"),main=document.querySelector("main");
+var sec=document.createElement("section");
+sec.id="videos";sec.className="panel";
+sec.innerHTML='<div class="prompt">🎬 فيديوهات الحروف</div><div id="vidGrid" class="grid"></div>';
+main.appendChild(sec);
+var tb=document.createElement("button");
+tb.type="button";tb.className="tab";tb.dataset.tab="videos";tb.textContent="🎬 الفيديوهات";
+nav.appendChild(tb);
+var G=sec.querySelector("#vidGrid"),done=false;
+var ov=document.createElement("div");
+ov.style.cssText="position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:12px;z-index:20";
+ov.innerHTML='<div style="width:min(440px,100%);background:#fff;border-radius:24px;padding:16px;text-align:center;position:relative"><button id="vClose" type="button" style="position:absolute;left:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;background:#f1f5f9;font-size:1rem">✕</button><p id="vTitle" style="font-weight:900;margin:4px 0 10px"></p><div id="vBox"></div></div>';
+document.body.appendChild(ov);
+function shut(){ov.style.display="none";ov.querySelector("#vBox").innerHTML=""}
+ov.querySelector("#vClose").onclick=shut;
+ov.onclick=function(e){if(e.target===ov)shut()};
+function play(n){
+ ov.querySelector("#vTitle").textContent="فيديو "+n;
+ var box=ov.querySelector("#vBox");box.innerHTML="";
+ var v=document.createElement("video");
+ v.src=B+n+".mp4";v.controls=true;v.playsInline=true;v.autoplay=true;
+ v.setAttribute("controlsList","nodownload");v.setAttribute("disablePictureInPicture","");
+ v.oncontextmenu=function(){return false};
+ v.style.cssText="width:100%;border-radius:14px;background:#000;display:block";
+ box.appendChild(v);ov.style.display="flex";
+}
+function mk(n){
+ var d=document.createElement("div");
+ d.className="letter";d.style.minHeight="120px";
+ d.innerHTML='<div class="glyph">▶️</div><div class="lname"></div><div class="word"></div>';
+ d.querySelector(".lname").textContent="فيديو "+n;
+ d.querySelector(".word").textContent=n+".mp4";d.querySelector(".word").style.direction="ltr";
+ d.onclick=function(){play(n)};
+ return d;
+}
+function pr(n){return fetch(B+n+".mp4",{headers:{Range:"bytes=0-0"}}).then(function(r){return(r.ok||r.status==206)?n:0}).catch(function(){return 0})}
+function load(){
+ if(done)return;done=true;
+ var j=[];for(var n=1;n<=60;n++)j.push(pr(n));
+ Promise.all(j).then(function(r){
+  var f=r.filter(function(x){return x>0}).sort(function(a,b){return a-b});
+  if(!f.length){G.innerHTML='<p style="font-weight:800;color:#64748b">لسه مفيش فيديوهات. ارفع فيديو باسم رقم وهتلاقيه هنا.</p>';return}
+  f.forEach(function(x){G.appendChild(mk(x))});
+ });
+}
+tb.onclick=function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===tb)});
+ document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("active",x.id==="videos")});
+ if(window.clearLoop)clearLoop();
+ load();
+};
+});
+</script>
