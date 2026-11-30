@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول مرح الحروف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(160deg,#ffe9b8,#ffd0e0 55%,#c9e8ff);
+font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:20px}
+.card{background:#fff;border-radius:24px;padding:28px 22px;width:100%;max-width:360px;
+box-shadow:0 12px 34px rgba(120,90,60,.18);text-align:center}
+h1{margin:0 0 6px;font-size:26px;color:#3a2c1a}
+.sub{margin:0 0 22px;font-size:15px;color:#7a6a55}
+input{width:100%;padding:14px 16px;margin-bottom:12px;border:2px solid #ece3d6;border-radius:14px;
+font-size:17px;font-family:inherit;background:#fdfaf5;color:#3a2c1a}
+input:focus{outline:none;border-color:#f0b64a}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#f0a93a;color:#fff;
+font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{margin:14px 0 0;font-size:15px;min-height:22px;color:#c0392b}
+.foot{margin:18px 0 0;font-size:13px;color:#a3978a}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>مرح الحروف</h1>
+  <p class="sub">اكتب اسمك والباسورد بتاعك</p>
+  <form id="f">
+    <input id="u" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" required>
+    <input id="p" type="password" placeholder="الباسورد" autocomplete="current-password" required>
+    <button id="b" type="submit">دخول</button>
+  </form>
+  <p class="msg" id="m"></p>
+  <p class="foot">مش عندك حساب؟ كلم المسؤول بتاعك</p>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb = createClient('https://bxznetqwnlibzhgjuegf.supabase.co','sb_publishable_5J2ALOfvgNURs__5Pd5GUg_rnnOTf92');
+const f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');
+const {data:{session}}=await sb.auth.getSession();
+if(session) location.replace('index.html');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  b.disabled=true; m.style.color='#7a6a55'; m.textContent='بندخل...';
+  const user=document.getElementById('u').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'');
+  const {error}=await sb.auth.signInWithPassword({email:user+'@marah.app',password:document.getElementById('p').value});
+  b.disabled=false;
+  if(error){m.style.color='#c0392b'; m.textContent='الاسم أو الباسورد غلط'; return;}
+  location.replace('index.html');
+});
+</script>
+</body>
+</html>
