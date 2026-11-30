@@ -364,3 +364,17 @@ const sb = createClient('https://bxznetqwnlibzhgjuegf.supabase.co','sb_publishab
 const {data:{session}} = await sb.auth.getSession();
 if(!session) location.replace('login.html');
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var B="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/misc/";
+var M={"أسد":"a1","قطة":"a2","كلب":"a3","بطة":"a4","فيل":"a5","عصفور":"a6"};
+var a=document.createElement("audio");document.body.appendChild(a);
+document.addEventListener("click",function(ev){
+var b=ev.target.closest&&ev.target.closest("#animalGrid .letter");if(!b)return;
+ev.stopPropagation();
+var l=b.querySelector(".lname");if(!l)return;
+var k=M[l.textContent.trim()];if(!k)return;
+a.pause();a.src=B+k+".mp3";a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});
+},true);
+});
+</script>
