@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرح الحروف | الفيديوهات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:#fff9ec;color:#1f2937;padding:12px 10px 40px}
+a.back{display:inline-block;background:#fff;border:2px solid #ffe8b3;border-radius:999px;padding:8px 14px;font-weight:900;color:#1f2937;text-decoration:none}
+h1{font-size:1.3rem;margin:12px 0 2px}
+p.s{margin:0;color:#64748b;font-weight:700;font-size:.85rem}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
+.c{position:relative;background:#fff;border:3px solid #e2e8f0;border-radius:18px;padding:14px 6px;text-align:center;box-shadow:0 6px 16px #1f293714}
+.c .p{font-size:1.9rem}
+.c .n{font-weight:900;font-size:.95rem}
+.c .f{font-size:.72rem;color:#64748b;font-weight:800;direction:ltr}
+.pen{position:absolute;top:4px;left:4px;border:0;background:#f1f5f9;border-radius:50%;width:27px;height:27px;font-size:.75rem}
+#st{background:#fff;border-radius:20px;padding:20px;text-align:center;font-weight:800;margin-top:14px}
+#bd{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:12px}
+#bd.on{display:flex}
+#mo{width:min(440px,100%);background:#fff;border-radius:24px;padding:16px;text-align:center;position:relative}
+#cl{position:absolute;left:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;background:#f1f5f9}
+#vt{font-weight:900;margin:4px 0 10px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+</style></head>
+<body>
+<a class="back" href="index.html">↩ رجوع للمنصة</a>
+<h1>🎬 فيديوهاتي</h1>
+<p class="s">كل الفيديوهات في مكان واحد</p>
+<div id="st">بندوّر على الفيديوهات…</div>
+<div id="grid"></div>
+<div id="bd"><div id="mo"><button id="cl">✕</button><p id="vt"></p><div id="vb"></div></div></div>
+<script>
+var B="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/";
+var G=document.getElementById("grid"),S=document.getElementById("st"),D=document.getElementById("bd"),V=document.getElementById("vb"),T=document.getElementById("vt");
+function nm(n){try{return localStorage.getItem("vn"+n)||("فيديو "+n)}catch(e){return "فيديو "+n}}
+function shut(){D.classList.remove("on");V.innerHTML=""}
+document.getElementById("cl").onclick=shut;
+D.onclick=function(e){if(e.target==D)shut()};
+function play(n){
+T.textContent=nm(n);V.innerHTML="";
+var v=document.createElement("video");
+v.src=B+n+".mp4";v.controls=true;v.playsInline=true;v.autoplay=true;
+v.setAttribute("controlsList","nodownload");v.setAttribute("disablePictureInPicture","");
+v.oncontextmenu=function(){return false};
+V.appendChild(v);D.classList.add("on")}
+function mk(n){
+var d=document.createElement("div");d.className="c";
+d.innerHTML='<button class="pen">✏️</button><div class="p">▶️</div><div class="n"></div><div class="f">'+n+'.mp4</div>';
+d.querySelector(".n").textContent=nm(n);
+d.querySelector(".pen").onclick=function(e){e.stopPropagation();var x=prompt("اسم الفيديو:",nm(n));if(x===null)return;x=x.trim();try{if(x)localStorage.setItem("vn"+n,x);else localStorage.removeItem("vn"+n)}catch(err){}d.querySelector(".n").textContent=nm(n)};
+d.onclick=function(){play(n)};return d}
+function pr(n){return fetch(B+n+".mp4",{headers:{Range:"bytes=0-0"}}).then(function(r){return(r.ok||r.status==206)?n:0}).catch(function(){return 0})}
+var j=[];for(var n=1;n<=60;n++)j.push(pr(n));
+Promise.all(j).then(function(r){
+var f=r.filter(function(x){return x>0}).sort(function(a,b){return a-b});
+S.style.display="none";
+if(!f.length){S.style.display="block";S.textContent="لسه مفيش فيديوهات. ارفع فيديو باسم رقم.";return}
+f.forEach(function(x){G.appendChild(mk(x))})});
+</script>
+</body></html>
