@@ -423,3 +423,59 @@ setTimeout(function(){try{speechSynthesis.speak(u)}catch(e){}},80);
 };
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var S="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/stories/";
+var PAGES=[
+{e:"🌳🦁😴",t:"في يوم من الأيام، كان الأسد نايم تحت شجرة كبيرة، وفجأة صحى على صوت صغير."},
+{e:"🐭🦁",t:"كان فأر صغير بيجري على رجل الأسد. الأسد مسكه بإيده الكبيرة، وقال له: إنت مين، وجاي تعمل إيه هنا؟"},
+{e:"🙏🐭",t:"الفأر خاف أوي، وقال: سيبني يا أسد، وأنا أوعدك إني هساعدك يوم من الأيام. الأسد ضحك وقال: إنت الصغير ده هتساعدني إزاي؟ وسبّه يمشي."},
+{e:"🕸️🦁",t:"بعد كام يوم، الفأر سمع الأسد بيزعق. كان واقع في شبكة بتاعة صياد، ومش قادر يتحرك خالص."},
+{e:"🐭🕸️",t:"الفأر جرى بسرعة، وبدأ يقرض في الشبكة بشنانه، لحد ما قطعها، وخلا الأسد يطلع منها."},
+{e:"🦁🤝🐭",t:"الأسد بص للفأر وقال: كنت غلطان في حقك. إنت صغير، بس إيدك قوية. ومن يومها بقوا أصحاب."}
+];
+var nav=document.querySelector("nav"),main=document.querySelector("main");
+if(!nav||!main)return;
+var sec=document.createElement("section");
+sec.id="stories";sec.className="panel";
+sec.innerHTML='<div class="stage" style="text-align:center"><div class="prompt">📖 حكاية الأسد والفأر</div>'+
+'<div id="stEmoji" style="font-size:3.4rem;line-height:1.25;margin:14px 0 6px"></div>'+
+'<div id="stText" style="font-size:1.25rem;font-weight:800;line-height:1.9;margin:0 auto 14px;max-width:620px;color:#334155"></div>'+
+'<div id="stCount" style="font-weight:900;color:#94a3b8;margin-bottom:12px"></div>'+
+'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
+'<button class="btn soft" id="stPrev" type="button">⬅️ اللي قبله</button>'+
+'<button class="btn primary" id="stPlay" type="button">▶️ اسمع</button>'+
+'<button class="btn soft" id="stNext" type="button">اللي بعده ➡️</button>'+
+'<button class="btn soft" id="stStop" type="button">⏹️ وقف</button>'+
+'</div></div>';
+main.appendChild(sec);
+var tb=document.createElement("button");
+tb.type="button";tb.className="tab";tb.dataset.tab="stories";tb.textContent="📖 حكايات";
+nav.appendChild(tb);
+var au=document.createElement("audio");document.body.appendChild(au);
+var i=0;
+function draw(){
+ document.getElementById("stEmoji").textContent=PAGES[i].e;
+ document.getElementById("stText").textContent=PAGES[i].t;
+ document.getElementById("stCount").textContent="صفحة "+(i+1)+" من "+PAGES.length;
+}
+function play(){
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ au.pause();au.src=S+"l"+(i+1)+".mp3";au.currentTime=0;
+ var p=au.play();if(p&&p.catch)p.catch(function(){});
+}
+function go(n){i=(n+PAGES.length)%PAGES.length;draw();play();}
+au.addEventListener("ended",function(){if(i<PAGES.length-1){go(i+1)}else{document.getElementById("stCount").textContent="خلصت الحكاية 🎉"}});
+document.getElementById("stPlay").onclick=function(){play()};
+document.getElementById("stNext").onclick=function(){go(i+1)};
+document.getElementById("stPrev").onclick=function(){go(i-1)};
+document.getElementById("stStop").onclick=function(){au.pause();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}};
+tb.onclick=function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===tb)});
+ document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("active",x.id==="stories")});
+ if(window.clearLoop)clearLoop();
+ draw();play();
+};
+draw();
+});
+</script>
