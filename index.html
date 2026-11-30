@@ -479,3 +479,40 @@ tb.onclick=function(){
 draw();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var B="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/misc/";
+var P={"ممتاز! إجابة صحيحة":"p1","حاول مرة تانية":"p2"};
+var a=document.createElement("audio");a.setAttribute("playsinline","");document.body.appendChild(a);
+function quiet(){
+try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+var all=document.querySelectorAll("audio");
+for(var i=0;i<all.length;i++){if(all[i]!==a){try{all[i].pause();all[i].currentTime=0}catch(e){}}}
+}
+function play(k){
+quiet();
+a.src=B+k+".mp3";
+try{a.currentTime=0}catch(e){}
+var p=a.play();if(p&&p.catch)p.catch(function(){});
+setTimeout(quiet,60);setTimeout(quiet,250);
+}
+document.addEventListener("play",function(e){
+var el=e.target;if(!el||el.tagName!=="AUDIO")return;
+try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(x){}
+var all=document.querySelectorAll("audio");
+for(var i=0;i<all.length;i++){if(all[i]!==el&&!all[i].paused){try{all[i].pause()}catch(x){}}}
+},true);
+window.speak=function(t){
+var s=String(t==null?"":t);var k=P[s.trim()];
+if(k){play(k);return}
+try{
+if(!("speechSynthesis" in window))return;
+quiet();
+var u=new SpeechSynthesisUtterance(s);u.lang="ar-EG";u.rate=.9;u.pitch=1.05;
+var v=speechSynthesis.getVoices().find(function(x){return x.lang&&x.lang.toLowerCase().indexOf("ar")===0});
+if(v)u.voice=v;
+setTimeout(function(){try{speechSynthesis.speak(u)}catch(e){}},100);
+}catch(e){}
+};
+});
+</script>
