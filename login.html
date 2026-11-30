@@ -6,25 +6,22 @@
 <title>دخول مرح الحروف</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(160deg,#ffe9b8,#ffd0e0 55%,#c9e8ff);
-font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:20px}
-.card{background:#fff;border-radius:24px;padding:28px 22px;width:100%;max-width:360px;
-box-shadow:0 12px 34px rgba(120,90,60,.18);text-align:center}
-h1{margin:0 0 6px;font-size:26px;color:#3a2c1a}
-.sub{margin:0 0 22px;font-size:15px;color:#7a6a55}
-input{width:100%;padding:14px 16px;margin-bottom:12px;border:2px solid #ece3d6;border-radius:14px;
-font-size:17px;font-family:inherit;background:#fdfaf5;color:#3a2c1a}
-input:focus{outline:none;border-color:#f0b64a}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:#f0a93a;color:#fff;
-font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1d4a2e,#0c2216 70%);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:18px}
+.card{background:#0f2a1b;border:1px solid #c9a24a55;border-radius:24px;padding:20px 20px 24px;width:100%;max-width:360px;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:center}
+.logo{width:100%;border-radius:18px;display:block;margin:0 0 14px;max-height:300px;object-fit:cover;object-position:center 30%}
+h1{margin:0 0 4px;font-size:26px;color:#e6c46a}
+.sub{margin:0 0 18px;font-size:15px;color:#b9c9b8}
+input{width:100%;padding:14px 16px;margin-bottom:12px;border:2px solid #2c5a3c;border-radius:14px;font-size:17px;font-family:inherit;background:#f6f2e4;color:#1d2b1f}
+input:focus{outline:none;border-color:#e6c46a}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#c9a24a,#e6c46a);color:#1d2b1f;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
 button:disabled{opacity:.6}
-.msg{margin:14px 0 0;font-size:15px;min-height:22px;color:#c0392b}
-.foot{margin:18px 0 0;font-size:13px;color:#a3978a}
+.msg{margin:14px 0 0;font-size:15px;min-height:22px;color:#ff9b8a}
+.foot{margin:18px 0 0;font-size:13px;color:#8fa38f}
 </style>
 </head>
 <body>
 <div class="card">
+  <img class="logo" src="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/misc/logo.jpg" alt="">
   <h1>مرح الحروف</h1>
   <p class="sub">اكتب اسمك والباسورد بتاعك</p>
   <form id="f">
