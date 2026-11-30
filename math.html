@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نجوم الحساب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,system-ui,sans-serif;color:#2b3320;background:linear-gradient(#e9e6cf,#f3f0e0 220px,#f6f2e4 60%,#ece8d2);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+header{background:linear-gradient(135deg,#6b7a2f,#85955a 55%,#a9b87a);color:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 9px 24px #3a421f33}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:4px 0 10px;opacity:.95}
+.stars{display:inline-block;background:#fff;color:#6b7a2f;border-radius:999px;padding:6px 16px;font-weight:900}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{flex:1 1 120px;border:0;border-radius:16px;padding:12px;background:#fff;font-weight:900;font-size:1rem;box-shadow:0 4px 12px #0001;cursor:pointer;font-family:inherit}
+.tab.on{background:linear-gradient(135deg,#6b7a2f,#8a9a4b);color:#fff}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 18px #0001;text-align:center}
+.q{font-size:2.6rem;font-weight:900;margin:8px 0 14px;direction:ltr}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:0;border-radius:16px;padding:16px;font-size:1.8rem;font-weight:900;background:#f1f0df;cursor:pointer;font-family:inherit}
+.opt.good{background:#bbf7d0}.opt.bad{background:#fecaca}
+.bar{height:10px;border-radius:9px;background:#e5e2c8;margin:0 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:#6b7a2f;width:0}
+.small{color:#6b7280;font-weight:700;font-size:.9rem}
+.big{border:0;border-radius:16px;background:linear-gradient(135deg,#6b7a2f,#8a9a4b);color:#fff;font-size:1.2rem;font-weight:900;padding:14px 22px;cursor:pointer;font-family:inherit;margin:6px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pick button{border:0;border-radius:14px;padding:14px 0;font-size:1.3rem;font-weight:900;background:#f1f0df;cursor:pointer;font-family:inherit}
+.cert{position:fixed;inset:0;background:#0c2216e6;display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.cert.on{display:flex}.cert div{background:#f6f2e4;border:6px solid #c9a24a;border-radius:24px;padding:26px;text-align:center;max-width:380px}
+.cert h2{color:#6b7a2f;font-size:2rem;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🌟 نجوم الحساب</h1><p>نتعلم الأرقام ونلعب</p><span class="stars">⭐ نجومي: <b id="tot">0</b></span></header>
+<nav id="nav"></nav>
+<div class="card" id="box"></div>
+</div>
+<div class="cert" id="cert"><div><div style="font-size:3rem">🏆</div><h2>شهادة البطل</h2><p style="font-weight:800">أحسنت! جبت كل الإجابات صح</p><button class="big" id="certOk">كمان مرة</button></div></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb=createClient('https://bxznetqwnlibzhgjuegf.supabase.co','sb_publishable_5J2ALOfvgNURs__5Pd5GUg_rnnOTf92');
+const {data:{session}}=await sb.auth.getSession();
+if(!session){location.replace('login.html')}
+const S='https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/';
+const A=S+'math/',M=S+'misc/';
+let tot=+(localStorage.getItem('mathStars')||0);const totEl=document.getElementById('tot');totEl.textContent=tot;
+let aud=new Audio(),chain=0;
+function stop(){chain++;try{aud.pause()}catch(e){}}
+function play(list,done){const my=++chain;let i=0;(function next(){if(my!==chain)return;if(i>=list.length){done&&done();return}aud=new Audio(list[i++]);aud.onended=next;aud.onerror=next;aud.play().catch(next)})()}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+const box=document.getElementById('box'),nav=document.getElementById('nav');
+const MODES=[['times','✖️ الضرب'],['plus','➕ الجمع'],['minus','➖ الطرح'],['mix','🎯 تحدي']];
+let mode='times';
+nav.innerHTML=MODES.map(m=>'<button class="tab" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
+nav.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;stop();mode=b.dataset.m;home()};
+function mark(){nav.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===mode))}
+function home(){mark();
+ if(mode==='times'){box.innerHTML='<h3>اختار جدول الضرب</h3><div class="pick">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<button data-t="'+n+'">'+n+'</button>').join('')+'<button data-t="0" style="grid-column:span 4;background:#6b7a2f;color:#fff">كل الجداول</button></div>';
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>start(+b.dataset.t))}
+ else{box.innerHTML='<h3>جاهز؟ عشر أسئلة</h3><button class="big" id="go">يلا نبدأ 🚀</button>';document.getElementById('go').onclick=()=>start(0)}}
+function make(kind,tb){let a,b,ans,txt,snd;
+ if(kind==='times'){a=tb||rnd(1,12);b=rnd(1,12);if(rnd(0,1)&&!tb){[a,b]=[b,a]}ans=a*b;txt=a+' × '+b;snd=['n'+a,'times','n'+b,'eq']}
+ else if(kind==='plus'){a=rnd(0,10);b=rnd(0,10);ans=a+b;txt=a+' + '+b;snd=['n'+a,'plus','n'+b,'eq']}
+ else{a=rnd(1,20);b=rnd(0,Math.min(a,10));ans=a-b;txt=a+' − '+b;snd=['n'+a,'minus','n'+b,'eq']}
+ const set=new Set([ans]);while(set.size<4){let w=ans+rnd(-5,5);if(kind==='times')w=rnd(1,12)*rnd(1,12);if(w>=0)set.add(w)}
+ return{txt,ans,snd:snd.map(s=>A+s+'.mp3'),opts:shuffle([...set])}}
+let qs,idx,score,lock;
+function start(tb){qs=[];for(let i=0;i<10;i++){const k=mode==='mix'?['times','plus','minus'][rnd(0,2)]:mode;qs.push(make(k,mode==='times'?tb:0))}idx=0;score=0;show()}
+function show(){lock=false;const q=qs[idx];
+ box.innerHTML='<div class="bar"><i style="width:'+(idx*10)+'%"></i></div><div class="small">سؤال '+(idx+1)+' من 10</div><div class="q">'+q.txt+' = ؟</div><div class="opts">'+q.opts.map(o=>'<button class="opt" data-v="'+o+'">'+o+'</button>').join('')+'</div><button class="big" id="rep" style="margin-top:14px">🔊 اسمعها</button>';
+ play(q.snd);document.getElementById('rep').onclick=()=>play(q.snd);
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){if(lock)return;lock=true;const q=qs[idx],ok=+b.dataset.v===q.ans;
+ if(ok){score++;b.classList.add('good');tot++;localStorage.setItem('mathStars',tot);totEl.textContent=tot;play([M+'p1.mp3'],next)}
+ else{b.classList.add('bad');box.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.v===q.ans)x.classList.add('good')});play([M+'p2.mp3',A+'ok.mp3',A+(q.ans<=20?'n'+q.ans+'.mp3':'')].filter(Boolean).filter(u=>!u.endsWith('/')),()=>setTimeout(next,500))}}
+function next(){idx++;if(idx<10){show();return}end()}
+function end(){const st='⭐'.repeat(Math.max(1,Math.round(score/2)));
+ box.innerHTML='<h2>خلصت!</h2><div style="font-size:2rem">'+st+'</div><p style="font-size:1.4rem;font-weight:900">جبت '+score+' من 10</p><button class="big" id="again">كمان مرة</button><button class="big" id="hm" style="background:#a9b87a">القائمة</button>';
+ document.getElementById('again').onclick=()=>home();document.getElementById('hm').onclick=()=>home();
+ if(score===10){document.getElementById('cert').classList.add('on');play([M+'p1.mp3'])}}
+document.getElementById('certOk').onclick=()=>{document.getElementById('cert').classList.remove('on');home()};
+home();
+</script>
+</body>
+</html>
