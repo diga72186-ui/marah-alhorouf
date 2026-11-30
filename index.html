@@ -358,3 +358,9 @@ ENGLISH[23]=["X","x","X-ray","🦴"];
 renderEnglish();
 });
 </script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb = createClient('https://bxznetqwnlibzhgjuegf.supabase.co','sb_publishable_5J2ALOfvgNURs__5Pd5GUg_rnnOTf92');
+const {data:{session}} = await sb.auth.getSession();
+if(!session) location.replace('login.html');
+</script>
