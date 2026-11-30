@@ -378,3 +378,27 @@ a.pause();a.src=B+k+".mp3";a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(
 },true);
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var B="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/misc/";
+var C={"الأحمر":"c1","الأزرق":"c2","الأخضر":"c3","الأصفر":"c4","البنفسجي":"c5","البرتقالي":"c6"};
+var S={"دائرة":"s1","مربع":"s2","مثلث":"s3","نجمة":"s4"};
+var P={"ممتاز! إجابة صحيحة":"p1","حاول مرة تانية":"p2"};
+var a=document.createElement("audio");document.body.appendChild(a);
+function play(k){a.pause();a.src=B+k+".mp3";a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});}
+var os=window.speak;
+window.speak=function(t){var k=P[String(t).trim()];if(k){play(k);return}if(os)os(t)};
+var st=document.getElementById("skillStage");if(!st)return;
+var last="";
+st.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="newSkill")last=""});
+new MutationObserver(function(){
+var pr=st.querySelector(".prompt");if(!pr)return;
+var t=pr.textContent.trim();if(t===last)return;last=t;
+var c=t.replace(/[؟?]\s*$/,"");
+var m=c.match(/^اختار اللون (.+)$/);
+if(m&&C[m[1]]){play(C[m[1]]);return}
+var n=c.match(/^فين شكل (.+)$/);
+if(n&&S[n[1]]){play(S[n[1]])}
+}).observe(st,{childList:true,subtree:true});
+});
+</script>
