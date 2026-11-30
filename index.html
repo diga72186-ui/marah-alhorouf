@@ -516,3 +516,57 @@ setTimeout(function(){try{speechSynthesis.speak(u)}catch(e){}},100);
 };
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var S="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/stories/";
+var BOOKS=[
+{i:"lion",n:"الأسد والفأر",e:"🦁",k:"l",p:[
+{e:"🌳🦁😴",t:"في يوم من الأيام، كان الأسد نايم تحت شجرة كبيرة، وفجأة صحى على صوت صغير."},
+{e:"🐭🦁",t:"كان فأر صغير بيجري على رجل الأسد. الأسد مسكه بإيده الكبيرة، وقال له: إنت مين، وجاي تعمل إيه هنا؟"},
+{e:"🙏🐭",t:"الفأر خاف أوي، وقال: سيبني يا أسد، وأنا أوعدك إني هساعدك يوم من الأيام. الأسد ضحك وقال: إنت الصغير ده هتساعدني إزاي؟ وسبّه يمشي."},
+{e:"🕸️🦁",t:"بعد كام يوم، الفأر سمع الأسد بيزعق. كان واقع في شبكة بتاعة صياد، ومش قادر يتحرك خالص."},
+{e:"🐭🕸️",t:"الفأر جرى بسرعة، وبدأ يقرض في الشبكة بشنانه، لحد ما قطعها، وخلا الأسد يطلع منها."},
+{e:"🦁🤝🐭",t:"الأسد بص للفأر وقال: كنت غلطان في حقك. إنت صغير، بس إيدك قوية. ومن يومها بقوا أصحاب."}]},
+{i:"tor",n:"السلحفاة والأرنب",e:"🐢",k:"tor",p:[
+{e:"🐇💨🐢",t:"الأرنب كان بيجري بسرعة، وكان بيتفاخر قدام كل الحيوانات. وفي يوم قال للسلحفاة: إنت بطيئة أوي، عمرك ما هتسبقيني."},
+{e:"🐢🤝🐇",t:"السلحفاة ردّت بهدوء وقالت: تعال نعمل مسابقة، ونشوف مين هيوصل الأول."},
+{e:"🏁🐇💨",t:"بدأت المسابقة، والأرنب جري بسرعة كبيرة، وسبق السلحفاة بمسافة طويلة."},
+{e:"🐇😴🌳",t:"الأرنب قال في نفسه: أنا تعبت، والسلحفاة لسه بعيدة. هنام شوية تحت الشجرة دي."},
+{e:"🐢👣🐇",t:"والسلحفاة كمّلت مشيتها، خطوة خطوة، من غير ما تقف ولا مرة، وعدّت جنب الأرنب وهو نايم."},
+{e:"🐢🏆🐇",t:"الأرنب صحى ولقى السلحفاة وصلت قبله. والدرس إن اللي يكمّل لحد الآخر بيوصل، حتى لو كان بطيء."}]},
+{i:"crow",n:"الغراب العطشان",e:"🐦",k:"crow",p:[
+{e:"🐦☀️🥵",t:"كان في غراب طاير في يوم حر شديد، وعطش أوي، وكان بيدور على مية."},
+{e:"🐦🏺💧",t:"لف كتير، لحد ما لقى زير مية، بس المية كانت في الآخر، ومش قادر يوصلها بمنقاره."},
+{e:"🐦🤔",t:"فكّر شوية، وقال: أنا لازم ألاقي طريقة."},
+{e:"🐦🪨🏺",t:"بدأ يجيب حصوات صغيرة، ويرميها في الزير، واحدة ورا التانية."},
+{e:"🏺💧⬆️",t:"كل حصوة كانت بتخلّي المية تعلى شوية، لحد ما المية وصلت لفوق."},
+{e:"🐦💧😊",t:"شرب الغراب وشبع، وقال: العقل أحسن من القوة."}]},
+{i:"rab",n:"بندق مش عايز ينام",e:"🐰",k:"rab",p:[
+{e:"🐰🛏️🌙",t:"كان في أرنب صغير اسمه بندق، كل ليلة يقول لمامته: أنا مش عايز أنام."},
+{e:"🐰🌌",t:"مامته قالت له: طيب، تعالى نبص على السما شوية."},
+{e:"🐰🌕",t:"بندق شاف القمر، وقال: القمر ده سهران زيي!"},
+{e:"🐰💡🌙",t:"مامته ضحكت وقالت: القمر بيسهر عشان ينوّر للناس، وإنت لما تنام هتكبر وتنوّر."},
+{e:"🐰😌🌙",t:"بندق قفل عينه، وسمع صوت الليل الهادي، وخد نفس عميق."},
+{e:"🐰😴⭐",t:"وفي ثانية، بندق كان نايم، وكان بيحلم إنه قمر صغير بينوّر."}]}
+];
+var nav=document.querySelector("nav"),main=document.querySelector("main");
+if(!nav||!main)return;
+var sec=document.createElement("section");
+sec.id="stories";sec.className="panel";
+sec.innerHTML='<div class="stage"><div class="prompt" id="sbTitle" style="text-align:center"></div>'+
+'<div id="sbShelf" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px"></div>'+
+'<div id="sbEmoji" style="font-size:3.2rem;line-height:1.25;margin:10px 0 6px;text-align:center"></div>'+
+'<div id="sbText" style="font-size:1.2rem;font-weight:800;line-height:1.9;margin:0 auto 12px;max-width:620px;color:#334155;text-align:center"></div>'+
+'<div id="sbCount" style="font-weight:900;color:#94a3b8;margin-bottom:12px;text-align:center"></div>'+
+'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
+'<button class="btn soft" id="sbPrev" type="button">⬅️ اللي قبله</button>'+
+'<button class="btn primary" id="sbPlay" type="button">▶️ اسمع</button>'+
+'<button class="btn soft" id="sbNext" type="button">اللي بعده ➡️</button>'+
+'<button class="btn soft" id="sbStop" type="button">⏹️ وقف</button>'+
+'</div></div>';
+main.appendChild(sec);
+var tb=document.createElement("button");
+tb.type="button";tb.className="tab";tb.dataset.tab="stories";tb.textContent="📖 حكايات";
+nav.appendChild(tb);
+function cleanup(){
+ Array.prototype.slice.call(document.querySelectorAll("#stories")).forEach(function(x){if(x!==sec&&x.parentNode)x.parentNode.removeChild(x)});
