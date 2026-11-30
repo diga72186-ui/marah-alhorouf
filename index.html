@@ -234,3 +234,35 @@ setupTrace();renderAnimals();renderParent();
 </script>
 </body>
  </html>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var BASE="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/";
+var orig=window.openLetter;
+window.openLetter=function(i){
+orig(i);
+var x=LETTERS[(i+LETTERS.length)%LETTERS.length];
+var modal=document.querySelector("#backdrop .modal");
+var box=modal&&modal.querySelector(".actions");
+if(!box)return;
+var o=document.getElementById("vidBtn");if(o)o.remove();
+var w=document.getElementById("vidWrap");if(w)w.remove();
+var names=[encodeURIComponent(x[0])+".mp4",String(i+1).padStart(2,"0")+".mp4"];
+(function next(k){
+if(k>=names.length)return;
+fetch(BASE+names[k],{headers:{Range:"bytes=0-0"}}).then(function(r){
+if(!r.ok&&r.status!==206){next(k+1);return;}
+var b=document.createElement("button");
+b.id="vidBtn";b.type="button";b.className="btn primary";b.textContent="🎬 فيديو الحرف";
+b.onclick=function(){
+var wr=document.createElement("div");wr.id="vidWrap";
+var v=document.createElement("video");
+v.src=BASE+names[k];v.controls=true;v.playsInline=true;v.autoplay=true;
+v.style.cssText="width:100%;border-radius:16px;margin-top:12px;background:#000";
+wr.appendChild(v);modal.appendChild(wr);b.remove();
+};
+box.appendChild(b);
+}).catch(function(){next(k+1)});
+})(0);
+};
+});
+</script>
