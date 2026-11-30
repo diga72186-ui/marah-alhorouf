@@ -339,3 +339,15 @@ var rep=document.getElementById("repeat");
 if(rep)rep.onclick=function(){au.pause();au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})};
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var E="https://bxznetqwnlibzhgjuegf.supabase.co/storage/v1/object/public/videos/en/";
+var a=document.createElement("audio");document.body.appendChild(a);
+document.addEventListener("click",function(ev){
+var b=ev.target.closest&&ev.target.closest("#englishGrid .letter");if(!b)return;
+ev.stopPropagation();
+var i=[].indexOf.call(document.getElementById("englishGrid").children,b);if(i<0)return;
+a.pause();a.src=E+(i+1)+".mp3";a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});
+},true);
+});
+</script>
