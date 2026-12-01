@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة الحسابات</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#f6f3e9;margin:0;padding:16px;color:#2b2a1f}main{max-width:520px;margin:20px auto;background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 18px #0001}h2{margin-top:0}input{box-sizing:border-box;width:100%;padding:12px;margin:6px 0 12px;border:1px solid #cfc9b3;border-radius:9px;font-size:16px}button{width:100%;padding:13px;border:0;border-radius:9px;background:#6b7a2f;color:#fff;font-size:17px;font-weight:700;margin-top:4px}button.l{background:#999;margin-top:14px}#m{margin:12px 0;line-height:1.7;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:right}.hide{display:none}</style></head><body><main>
+<h2>إدارة حسابات مرح الحروف</h2><div id="m"></div>
+<div id="login"><input id="e" type="email" placeholder="الإيميل" autocomplete="username"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button id="in">دخول</button><button id="up" class="l">أول مرة؟ إنشاء حساب الأدمن</button></div>
+<div id="panel" class="hide"><h3>حساب جديد</h3><input id="u" placeholder="اسم المستخدم (حروف إنجليزي وأرقام)" autocapitalize="none"><input id="w" placeholder="كلمة المرور (6 أحرف على الأقل)"><button id="mk">إنشاء الحساب</button><h3>الحسابات</h3><table id="t"></table><button id="out" class="l">خروج</button></div>
+<script>
+const U='https://bxznetqwnlibzhgjuegf.supabase.co',K='sb_publishable_5J2ALOfvgNURs__5Pd5GUg_rnnOTf92';let tok=null;
+const m=document.getElementById('m'),$=i=>document.getElementById(i);
+function say(s,bad){m.style.color=bad?'#c0392b':'#4a5a1f';m.textContent=s}
+async function auth(path,e,p){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});return r.json()}
+async function rpc(fn,b){const r=await fetch(U+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.message||'غير مسموح');return j}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+async function load(){try{const l=await rpc('admin_list_users');$('t').innerHTML='<tr><th>الحساب</th><th>اتعمل</th></tr>'+l.map(x=>'<tr><td dir="ltr">'+esc(x.email.replace('@marah.app',''))+'</td><td>'+esc((x.created_at||'').slice(0,10))+'</td></tr>').join('');$('login').classList.add('hide');$('panel').classList.remove('hide');say('')}catch(e){say('الحساب ده مش أدمن لسه. شغّل كود SQL الخاص بالأدمن في سوبابيز ثم ادخل تاني.',1)}}
+async function go(kind){const e=$('e').value.trim(),p=$('p').value;if(!e||p.length<6){say('اكتب الإيميل وكلمة مرور 6 أحرف على الأقل',1);return}say('ثانية...');const r=await auth(kind=='up'?'signup':'token?grant_type=password',e,p);if(!r.access_token){say(r.msg||r.error_description||'مش اتمام',1);return}tok=r.access_token;load()}
+$('in').onclick=()=>go('in');$('up').onclick=()=>go('up');
+$('mk').onclick=async()=>{const u=$('u').value.trim().toLowerCase(),w=$('w').value;try{await rpc('admin_create_user',{uname:u,pw:w});say('اتعمل الحساب: '+u);$('u').value='';$('w').value='';load()}catch(e){say(e.message,1)}};
+$('out').onclick=()=>location.reload();
+</script></main></body></html>
